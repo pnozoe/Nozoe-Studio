@@ -496,7 +496,7 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20261110a" defer></script>
+<script src="assets/js/site.js?v=20261129a" defer></script>
 
 <!-- FAB WhatsApp (solo móvil) -->
 <a href="https://wa.me/817022124910" class="wa-fab" aria-label="Escríbenos por WhatsApp" target="_blank" rel="noopener">
@@ -683,6 +683,7 @@ document.getElementById('form-envio').addEventListener('submit', async function(
       btn.textContent = 'Enviado ✓';
       this.querySelectorAll('input,button[type=submit]').forEach(el=>el.disabled=true);
       toast('¡Cuestionario enviado! ✓');
+      if (typeof window.gtag === 'function') window.gtag('event', 'cuestionario_enviado');
     } else { throw new Error('Respuesta no válida'); }
   }catch(err){
     btn.disabled = false;

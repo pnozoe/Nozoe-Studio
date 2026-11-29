@@ -383,14 +383,17 @@ document.addEventListener('DOMContentLoaded', function() {
   }, { threshold: 0.15 }).observe(video);
 });
 
-/* Analítica: cuenta los clics a WhatsApp en GA4. Los enlaces del
-   diagnóstico se registran aparte para medir esa puerta de entrada. */
+/* Analítica: cuenta los clics a WhatsApp y al correo en GA4. Los enlaces
+   del diagnóstico se registran aparte para medir esa puerta de entrada.
+   Los envíos de formularios se miden en contacto.html y cuestionario.html. */
 (function(){
   document.addEventListener('click', function(e){
-    var a = e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
+    var a = e.target.closest ? e.target.closest('a[href*="wa.me/"], a[href^="mailto:"]') : null;
     if (!a || typeof window.gtag !== 'function') return;
-    var diagnostico = /diagn%C3%B3stico|diagnóstico/i.test(a.getAttribute('href'));
-    window.gtag('event', diagnostico ? 'clic_diagnostico' : 'clic_whatsapp', {
+    var href = a.getAttribute('href');
+    var evento = /^mailto:/i.test(href) ? 'clic_email'
+      : (/diagn%C3%B3stico|diagnóstico/i.test(href) ? 'clic_diagnostico' : 'clic_whatsapp');
+    window.gtag('event', evento, {
       ubicacion: location.pathname,
       texto: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60)
     });
