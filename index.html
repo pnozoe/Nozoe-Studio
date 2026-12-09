@@ -86,7 +86,7 @@
 <link rel="preload" href="assets/fonts/nunito-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="nozoe-design-system/nozoe-tokens.css?v=20261115a">
-<link rel="stylesheet" href="assets/css/site.css?v=20261209d">
+<link rel="stylesheet" href="assets/css/site.css?v=20261209e">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KT7VG5XMC7"></script>
 <script>
@@ -304,93 +304,75 @@
   </div>
 </section>
 
-<!-- ══ DIAGNÓSTICO ANTES / DESPUÉS ══
-     La misma pieza en dos versiones. Los tres números señalan los errores
-     en «Antes» y su solución en «Después»; data-view lo cambia site.js. -->
-<section class="comparador" id="cmp" data-view="antes" aria-labelledby="cmp-title">
+<!-- ══ LA PRUEBA ══
+     Cinco afirmaciones sobre el negocio del visitante, con tres respuestas.
+     home.js arma el marcador y escribe el mensaje de WhatsApp con el
+     resultado. Sin JS se leen las afirmaciones y queda el botón del
+     diagnóstico. Las áreas son las de la Radiografía de Negocio. -->
+<section class="prueba" id="prueba" aria-labelledby="pr-title">
   <div class="wrap">
-    <div class="cmp-grid">
+    <div class="pr-grid">
 
-      <div class="cmp-copy">
-        <p class="cmp-kicker"><span class="sm-num">03</span><span class="sm-rule"></span>Antes y después</p>
-        <h2 class="cmp-headline" id="cmp-title">Tu competencia solo <span class="hl-em">se ve mejor.</span></h2>
-        <p class="cmp-sub">
-          El mismo negocio, contado de dos maneras. Te mostramos qué cambia y por qué. Con el mismo presupuesto, la diferencia está en el criterio.
-        </p>
+      <div class="pr-copy">
+        <p class="pr-kicker"><span class="sm-num">03</span><span class="sm-rule"></span>La prueba</p>
+        <h2 class="pr-headline" id="pr-title">Cinco preguntas que tu cliente <span class="hl-em">ya se respondió.</span></h2>
+        <p class="pr-sub">Lo hace en segundos, antes de escribirte. Respóndelas tú con honestidad: tarda un minuto y el resultado solo lo ves tú.</p>
       </div>
 
-      <div class="cmp-rubros" id="cmp-rubros" role="group" aria-labelledby="cmp-rubros-lbl">
-        <p class="cmp-rubros-lbl" id="cmp-rubros-lbl">Elige un rubro</p>
-        <button type="button" class="cmp-rubro" data-i="0" aria-pressed="true"><span class="cmp-rubro-num">01</span><span class="cmp-rubro-name">Restaurante</span><span class="cmp-rubro-arr" aria-hidden="true">→</span></button>
-        <button type="button" class="cmp-rubro" data-i="1" aria-pressed="false"><span class="cmp-rubro-num">02</span><span class="cmp-rubro-name">Clínica dental</span><span class="cmp-rubro-arr" aria-hidden="true">→</span></button>
-        <button type="button" class="cmp-rubro" data-i="2" aria-pressed="false"><span class="cmp-rubro-num">03</span><span class="cmp-rubro-name">Estudio legal</span><span class="cmp-rubro-arr" aria-hidden="true">→</span></button>
-      </div>
-
-      <div class="cmp-stage">
-        <div class="cmp-bar">
-          <div class="cmp-toggle" role="group" aria-label="Versión de la pieza">
-            <button type="button" class="cmp-toggle-btn" data-view="antes" aria-pressed="true">Antes</button>
-            <button type="button" class="cmp-toggle-btn" data-view="despues" aria-pressed="false">Después</button>
+      <ol class="pr-list">
+        <li class="pr-q" data-k="aparecer en Google">
+          <span class="pr-q-n" aria-hidden="true">01</span>
+          <div>
+            <span class="pr-area">Te encuentran</span>
+            <p class="pr-q-t" id="pr-q1">Si alguien busca en Google lo que ofreces en tu ciudad, apareces.</p>
+            <p class="pr-q-why"><span>Quien no te encuentra le escribe al que sí aparece.</span></p>
           </div>
-          <p class="cmp-hint"><span class="cmp-v-antes">Tres errores comunes, señalados</span><span class="cmp-v-despues">Los mismos tres puntos, resueltos</span></p>
-        </div>
-
-        <div class="cmp">
-          <!-- Pieza amateur: decorativa, los criterios de abajo la describen -->
-          <div class="cmp-side cmp-side-antes" aria-hidden="true">
-            <div class="cmp-bad cmp-theme-resto" id="cmp-bad">
-              <div class="cmp-bad-blob"></div>
-              <div class="cmp-bad-logo" id="cmp-bad-logo">EL SABOR NORTEÑO</div>
-              <div class="cmp-bad-tit"><span class="cmp-pin">2</span><span id="cmp-bad-tit">¡¡GRAN<br>PROMOCIÓN!!</span></div>
-              <div class="cmp-bad-sub" id="cmp-bad-sub">LOS MEJORES PLATOS DE LA ZONA ★ ATENCIÓN DE LUNES A DOMINGO ★ DELIVERY ★ PEDIDOS AL WHATSAPP</div>
-              <div class="cmp-bad-badge" id="cmp-bad-badge">50%<br>DCTO</div>
-              <span class="cmp-pin cmp-pin-badge">3</span>
-              <div class="cmp-bad-foot"><span class="cmp-pin">1</span><span id="cmp-bad-foot">SÍGUENOS EN NUESTRAS REDES SOCIALES · TELF 999-999-999 · AV. SIEMPRE VIVA 123 · PROMOCIÓN VÁLIDA HASTA AGOTAR STOCK</span></div>
-            </div>
+          <div class="pr-ans" role="group" aria-labelledby="pr-q1"><button type="button" data-a="si" aria-pressed="false">Sí</button><button type="button" data-a="no" aria-pressed="false">No</button><button type="button" data-a="ns" aria-pressed="false">No sé</button></div>
+        </li>
+        <li class="pr-q" data-k="mensaje claro">
+          <span class="pr-q-n" aria-hidden="true">02</span>
+          <div>
+            <span class="pr-area">Te eligen</span>
+            <p class="pr-q-t" id="pr-q2">Quien entra a tu web o a tu Instagram entiende qué haces sin leer dos veces.</p>
+            <p class="pr-q-why"><span>Si tiene que descifrarlo, se va con quien lo dice claro.</span></p>
           </div>
-          <div class="cmp-side cmp-side-despues" aria-hidden="true">
-            <div class="cmp-good cmp-theme-resto" id="cmp-good">
-              <div class="cmp-g-art"><span class="cmp-g-mark" id="cmp-good-mark">Temporada 01</span></div>
-              <div class="cmp-g-body">
-                <div class="cmp-g-top">
-                  <span class="cmp-pin">2</span>
-                  <div class="cmp-g-logo"><span class="cmp-g-dot"></span><span id="cmp-good-logo">Norteño</span></div>
-                  <div class="cmp-g-cat" id="cmp-good-cat">Cocina peruana · Lima</div>
-                </div>
-                <div class="cmp-g-tit"><span class="cmp-pin">1</span><span id="cmp-good-tit">Lo de siempre,<br>hecho <span class="hl-em">como siempre.</span></span></div>
-                <div class="cmp-g-sub" id="cmp-good-sub">Carta de estación, cocina a la vista y una barra que abre a las seis.</div>
-                <div class="cmp-g-foot">
-                  <span class="cmp-pin">3</span>
-                  <span class="cmp-g-cta" id="cmp-good-cta">Reservar mesa</span>
-                  <span class="cmp-g-meta" id="cmp-good-meta">Miraflores</span>
-                </div>
-              </div>
-            </div>
+          <div class="pr-ans" role="group" aria-labelledby="pr-q2"><button type="button" data-a="si" aria-pressed="false">Sí</button><button type="button" data-a="no" aria-pressed="false">No</button><button type="button" data-a="ns" aria-pressed="false">No sé</button></div>
+        </li>
+        <li class="pr-q" data-k="imagen coherente">
+          <span class="pr-q-n" aria-hidden="true">03</span>
+          <div>
+            <span class="pr-area">Te eligen</span>
+            <p class="pr-q-t" id="pr-q3">Tu logo, tu web y tus redes parecen del mismo negocio.</p>
+            <p class="pr-q-why"><span>Cada pieza distinta te obliga a presentarte de nuevo.</span></p>
           </div>
-        </div>
+          <div class="pr-ans" role="group" aria-labelledby="pr-q3"><button type="button" data-a="si" aria-pressed="false">Sí</button><button type="button" data-a="no" aria-pressed="false">No</button><button type="button" data-a="ns" aria-pressed="false">No sé</button></div>
+        </li>
+        <li class="pr-q" data-k="contacto en un paso">
+          <span class="pr-q-n" aria-hidden="true">04</span>
+          <div>
+            <span class="pr-area">Te atienden</span>
+            <p class="pr-q-t" id="pr-q4">Hay una forma clara de escribirte o reservar, y funciona desde el teléfono.</p>
+            <p class="pr-q-why"><span>Cada paso de más es un cliente que lo deja para después.</span></p>
+          </div>
+          <div class="pr-ans" role="group" aria-labelledby="pr-q4"><button type="button" data-a="si" aria-pressed="false">Sí</button><button type="button" data-a="no" aria-pressed="false">No</button><button type="button" data-a="ns" aria-pressed="false">No sé</button></div>
+        </li>
+        <li class="pr-q" data-k="saber de dónde llegan">
+          <span class="pr-q-n" aria-hidden="true">05</span>
+          <div>
+            <span class="pr-area">Vuelven</span>
+            <p class="pr-q-t" id="pr-q5">Sabes de dónde llegan tus clientes: Google, Instagram o recomendación.</p>
+            <p class="pr-q-why"><span>Sin ese dato, lo que inviertes en publicidad se gasta a ciegas.</span></p>
+          </div>
+          <div class="pr-ans" role="group" aria-labelledby="pr-q5"><button type="button" data-a="si" aria-pressed="false">Sí</button><button type="button" data-a="no" aria-pressed="false">No</button><button type="button" data-a="ns" aria-pressed="false">No sé</button></div>
+        </li>
+      </ol>
 
-        <ol class="cmp-criterios" aria-live="polite">
-          <li class="cmp-crit">
-            <span class="cmp-crit-head"><span class="cmp-crit-n" aria-hidden="true">1</span>Mensaje</span>
-            <p class="cmp-crit-t"><span class="cmp-v-antes">Seis anuncios a la vez.</span><span class="cmp-v-despues">Una idea por pieza.</span></p>
-            <p class="cmp-crit-x"><span class="cmp-v-antes">Promoción, servicios, horario, teléfono, redes y descuento en la misma pieza. Ninguno gana.</span><span class="cmp-v-despues">Lo importante va arriba y se entiende en tres segundos. Lo demás espera su turno.</span></p>
-          </li>
-          <li class="cmp-crit">
-            <span class="cmp-crit-head"><span class="cmp-crit-n" aria-hidden="true">2</span>Tipografía</span>
-            <p class="cmp-crit-t"><span class="cmp-v-antes">La letra grita.</span><span class="cmp-v-despues">Una familia, tres pesos.</span></p>
-            <p class="cmp-crit-x"><span class="cmp-v-antes">Mayúsculas, sombras, contornos y rotación. Todo pide atención y nada ordena.</span><span class="cmp-v-despues">Cuando la letra jerarquiza, el ojo sabe por dónde empezar y dónde terminar.</span></p>
-          </li>
-          <li class="cmp-crit">
-            <span class="cmp-crit-head"><span class="cmp-crit-n" aria-hidden="true">3</span>Color</span>
-            <p class="cmp-crit-t"><span class="cmp-v-antes">Todo resalta.</span><span class="cmp-v-despues">Un acento que manda.</span></p>
-            <p class="cmp-crit-x"><span class="cmp-v-antes">Colores saturados peleando entre sí. Si todo resalta, nada resalta.</span><span class="cmp-v-despues">El color fuerte aparece una vez: en la acción que quieres que hagan.</span></p>
-          </li>
-        </ol>
-      </div>
-
-      <div class="cmp-cta-row">
-        <a class="btn btn-ember" href="https://wa.me/817022124910?text=Hola%20Nozoe%2C%20quiero%20mi%20diagn%C3%B3stico%20gratis.%20Mi%20web%20o%20Instagram%20es%3A%20" target="_blank" rel="noopener">Quiero mi diagnóstico gratis <span style="margin-left:4px">→</span></a>
-        <a class="tlink" href="/caso-tml">Ver caso de estudio<span class="arr"> →</span></a>
+      <div class="pr-score">
+        <p class="pr-num"><b>0</b><span>de 5</span></p>
+        <div class="pr-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="pr-state" aria-live="polite">Empieza por la primera. Sin trampas.</p>
+        <a class="btn btn-ember pr-cta" href="https://wa.me/817022124910?text=Hola%20Nozoe%2C%20quiero%20mi%20diagn%C3%B3stico%20gratis.%20Mi%20web%20o%20Instagram%20es%3A%20" target="_blank" rel="noopener"><span class="pr-cta-t">Pide tu diagnóstico gratis</span> <span class="arr" aria-hidden="true">→</span></a>
+        <p class="pr-micro">Por WhatsApp · lo recibes en 24 h · sin compromiso</p>
       </div>
 
     </div>
@@ -865,8 +847,8 @@
   </div>
 </div>
 
-<script src="assets/js/site.js?v=20261209a" defer></script>
-<script src="assets/js/home.js?v=20261209a" defer></script>
+<script src="assets/js/site.js?v=20261209b" defer></script>
+<script src="assets/js/home.js?v=20261209b" defer></script>
 
 <!-- FAB WhatsApp (solo móvil) -->
 <a href="https://wa.me/817022124910" class="wa-fab" aria-label="Escríbenos por WhatsApp" target="_blank" rel="noopener">

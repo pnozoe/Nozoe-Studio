@@ -1,8 +1,10 @@
 /* ══════════════════════════════════════════════════════════════
-   home.js — Hero del Home (pantalla completa)
+   home.js — Home
+   Hero (pantalla completa):
    1. Cabecera transparente mientras está sobre el hero.
    2. Rotación: crean · recuerden · escriban, cada palabra con su caso.
    Sin JS el hero queda fijo en el primer caso y la cabecera, sólida.
+   La prueba (sección 03): al final del archivo.
    ══════════════════════════════════════════════════════════════ */
 (function () {
   const hero = document.querySelector('.hm-hero');
@@ -142,4 +144,99 @@
 
   if (quieto) hero.classList.add('is-hold');
   else programar(DWELL);
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   La prueba (sección 03)
+   Cinco afirmaciones con Sí · No · No sé. Cada respuesta vive en
+   .pr-q[data-a]; de ahí salen el marcador, la frase y el mensaje de
+   WhatsApp, que lleva el resultado escrito. El mensaje conserva la
+   palabra "diagnóstico" para que site.js lo siga contando como
+   clic_diagnostico. Eventos propios en GA4: prueba_respuesta,
+   prueba_completa y prueba_envio.
+   Sin JS la sección no lleva .is-live: se leen las afirmaciones y
+   queda el botón del diagnóstico.
+   ══════════════════════════════════════════════════════════════ */
+(function () {
+  const sec = document.getElementById('prueba');
+  if (!sec) return;
+  const filas = [...sec.querySelectorAll('.pr-q')];
+  const barras = sec.querySelectorAll('.pr-bar i');
+  const num = sec.querySelector('.pr-num b');
+  const estado = sec.querySelector('.pr-state');
+  const cta = sec.querySelector('.pr-cta');
+  const ctaTxt = sec.querySelector('.pr-cta-t');
+  if (!filas.length || !num || !estado || !cta || !ctaTxt) return;
+
+  const WA = cta.href.split('?')[0] + '?text=';
+  const CIFRA = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco'];
+  const total = filas.length;
+  let si = 0, hechas = 0, avisado = false;
+
+  const medir = (evento, datos) => {
+    if (typeof window.gtag === 'function') window.gtag('event', evento, datos);
+  };
+
+  function pintar() {
+    const falla = [];
+    si = 0; hechas = 0;
+    filas.forEach((f, i) => {
+      const a = f.dataset.a || '';
+      if (barras[i]) barras[i].dataset.a = a;
+      if (a) hechas++;
+      if (a === 'si') si++;
+      else if (a) falla.push(f.dataset.k);
+    });
+    num.textContent = si;
+
+    let frase, boton = 'Pide tu diagnóstico gratis';
+    let msg = 'Hola Nozoe, quiero mi diagnóstico gratis. Mi web o Instagram es: ';
+    if (!hechas) {
+      frase = 'Empieza por la primera. Sin trampas.';
+    } else if (hechas < total) {
+      const faltan = total - hechas;
+      frase = 'Llevas ' + hechas + ' de ' + total + '. ' + (faltan === 1 ? 'Falta una.' : 'Faltan ' + CIFRA[faltan] + '.');
+    } else if (!falla.length) {
+      frase = 'Cinco de cinco. Tu marca ya hace su trabajo. Si quieres una segunda opinión, te la damos.';
+      boton = 'Pedir una segunda opinión';
+      msg = 'Hola Nozoe, hice la prueba de tu web y me salió ' + si + ' de ' + total + '. Quiero una segunda opinión con el diagnóstico gratis. Mi web o Instagram es: ';
+    } else {
+      frase = 'Pasas ' + si + ' de ' + total + '. ' + (falla.length === 1 ? 'Por la que falta' : 'Por las otras ' + CIFRA[falla.length]) + ' empezaría tu diagnóstico.';
+      boton = 'Enviar mi resultado';
+      msg = 'Hola Nozoe, hice la prueba de tu web: ' + si + ' de ' + total + '. Por revisar: ' + falla.join(', ') + '. Quiero mi diagnóstico gratis. Mi web o Instagram es: ';
+    }
+    estado.textContent = frase;
+    ctaTxt.textContent = boton;
+    cta.href = WA + encodeURIComponent(msg);
+
+    if (hechas === total && !avisado) {
+      avisado = true;
+      medir('prueba_completa', { puntaje: si, por_revisar: falla.join(', ') });
+    }
+  }
+
+  filas.forEach((f, i) => {
+    const botones = [...f.querySelectorAll('.pr-ans button')];
+    botones.forEach((b) => {
+      b.addEventListener('click', () => {
+        const ya = b.getAttribute('aria-pressed') === 'true';
+        botones.forEach((x) => x.setAttribute('aria-pressed', 'false'));
+        if (ya) {
+          delete f.dataset.a; // volver a pulsar la respuesta la quita
+        } else {
+          b.setAttribute('aria-pressed', 'true');
+          f.dataset.a = b.dataset.a;
+          medir('prueba_respuesta', { pregunta: i + 1, respuesta: b.dataset.a === 'ns' ? 'no_se' : b.dataset.a });
+        }
+        pintar();
+      });
+    });
+  });
+
+  cta.addEventListener('click', () => {
+    medir('prueba_envio', { puntaje: si, respondidas: hechas });
+  });
+
+  sec.classList.add('is-live');
+  pintar();
 })();
