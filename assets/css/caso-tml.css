@@ -374,7 +374,7 @@
 .tml-reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(var(--ns-space-4), 2.4vw, var(--ns-space-8)); align-items: start; }
 .tml-reels .reel { flex: none; }
 .tml-reel-cap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--ns-space-1) var(--ns-space-3); padding-top: var(--ns-space-3); border-top: var(--ns-bw-1) solid var(--ns-ink-100); }
-.tml-reel-num { grid-row: span 2; font: var(--ns-fw-regular) var(--ns-fs-xs)/1.5 var(--ns-font-sans); color: var(--ns-accent); }
+.tml-reel-num { grid-row: span 2; font: var(--ns-fw-regular) var(--ns-fs-xs)/1.5 var(--ns-font-sans); color: var(--ns-text-accent-strong); }
 .tml-reel-title { font: var(--ns-fw-extrabold) var(--ns-fs-base)/1.25 var(--ns-font-sans); color: var(--ns-text-primary); }
 .tml-reel-desc { font: var(--ns-fw-regular) 13px/1.5 var(--ns-font-sans); color: var(--ns-text-secondary); }
 .tml-reels-foot { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--ns-space-8) clamp(var(--ns-space-8), 5vw, var(--ns-space-20)); align-items: start; margin-top: clamp(var(--ns-space-12), 6vw, 72px); padding-top: var(--ns-space-8); border-top: var(--ns-bw-1) solid var(--ns-ink-100); }
@@ -417,7 +417,7 @@
 .tml-impact { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: var(--ns-bw-1) solid var(--ns-ink-100); }
 .tml-impact div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: var(--ns-space-8) var(--ns-space-6) 0 0; min-width: 0; }
 .tml-impact dd { margin: 0; font: var(--ns-fw-extrabold) clamp(40px, 5vw, 68px)/1 var(--ns-font-sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--ns-text-primary); }
-.tml-impact dd sup { font-size: 0.45em; color: var(--ns-accent); vertical-align: top; }
+.tml-impact dd sup { font-size: 0.45em; color: var(--ns-text-accent-strong); vertical-align: top; }
 .tml-impact dt { margin-top: var(--ns-space-3); max-width: 26ch; font: var(--ns-fw-regular) var(--ns-fs-sm)/1.55 var(--ns-font-sans); color: var(--ns-text-secondary); }
 
 /* Testimonio del cliente, bajo las cifras. Sección clara: texto en text-primary.

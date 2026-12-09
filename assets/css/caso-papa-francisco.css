@@ -301,7 +301,7 @@
 .pf-ronda-tabs button b { font: var(--ns-fw-extrabold) 13px/1 var(--ns-font-sans); color: var(--ns-text-tertiary); }
 .pf-ronda-tabs button i { grid-column: 2; font-style: normal; font: var(--ns-fw-extrabold) 9.5px/1 var(--ns-font-sans); letter-spacing: var(--ns-ls-widest); text-transform: uppercase; color: var(--ns-text-accent-strong); }
 .pf-ronda-tabs button[aria-pressed="true"] { border-color: var(--ns-text-primary); color: var(--ns-text-primary); }
-.pf-ronda-tabs button[aria-pressed="true"] b { color: var(--ns-accent); }
+.pf-ronda-tabs button[aria-pressed="true"] b { color: var(--ns-text-accent-strong); }
 .pf-ronda-tabs button:hover { border-color: var(--ns-border-strong); }
 /* Sin JavaScript: las cuatro variantes en rejilla */
 .pf-ronda:not(.is-ready) { grid-template-columns: minmax(0, 1fr); }

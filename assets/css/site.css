@@ -24,6 +24,12 @@
 .section-impacto, .case-hero, .svc-hero, .manifiesto, .footer {
   --ns-text-tertiary: var(--ns-sky-400);
 }
+/* Lo mismo en las escenas de marfil hundido (#ECE7DF) y beige: ahí el
+   terciario da 4,42:1 y 3,88:1. Pasan al secundario (5,2–5,9:1). */
+.valores, .proceso-section, .stats-section, .section-proceso, .sp-section--sunken,
+.channel-card, .challenge-card, .logo-ph, .tml-card-text, .pf-sunken {
+  --ns-text-tertiary: var(--ns-text-secondary);
+}
 .cta-chat-field { --ns-text-tertiary: var(--ns-gris-azulado); } /* campo blanco dentro de la escena */
 
 /* Contenido CSS migrado en Fase 1.2 */
@@ -2194,7 +2200,7 @@ body::before {
 .form-eyebrow {
   font: 800 10px/1 var(--ns-font-sans);
   letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--ns-accent); margin-bottom: 20px;
+  color: var(--ns-text-accent-strong); margin-bottom: 20px;
 }
 .form-title {
   font: 800 clamp(1.6rem,3vw,2.4rem)/1.1 var(--ns-font-sans);
@@ -2274,7 +2280,7 @@ body::before {
 .channels-eyebrow {
   font: 800 10px/1 var(--ns-font-sans);
   letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--ns-accent); margin-bottom: 20px;
+  color: var(--ns-text-accent-strong); margin-bottom: 20px;
 }
 .channels-title {
   font: 800 clamp(1.4rem,2.5vw,2rem)/1.2 var(--ns-font-sans);
@@ -2316,7 +2322,7 @@ body::before {
   padding: 96px 0;
 }
 .donde-section .sm-dot { background: var(--ns-accent); }
-.donde-section .sm-lbl { color: rgba(139,157,183,0.6); }
+.donde-section .sm-lbl { color: var(--ns-text-tertiary); }
 .donde-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2720,10 +2726,10 @@ body::before {
   margin-top: 48px;
   font: 400 14px/1 var(--ns-font-jp);
   letter-spacing: 0.06em;
-  color: rgba(198,213,234,0.35);
+  color: var(--ns-text-tertiary);
 }
 .manifiesto .sm-dot { background: var(--ns-accent); }
-.manifiesto .sm-lbl { color: rgba(139,157,183,0.6); }
+.manifiesto .sm-lbl { color: var(--ns-text-tertiary); }
 
 /* ══════════════════════════════════════
    EQUIPO
@@ -2792,7 +2798,7 @@ body::before {
   font: 600 11px/1 var(--ns-font-sans);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ns-accent);
+  color: var(--ns-text-accent-strong);
   margin-bottom: 8px;
 }
 .team-location {
@@ -2809,7 +2815,6 @@ body::before {
   margin-top: 12px;
   font: 400 22px/1 var(--ns-font-jp);
   color: var(--ns-text-tertiary);
-  opacity: 0.4;
 }
 
 /* ══════════════════════════════════════
@@ -4577,7 +4582,7 @@ body.hdr-over-hero .nav-links.open .nav-link:hover {
   font: 800 10px/1 var(--ns-font-sans);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--ns-accent);
+  color: var(--ns-orange-dark-500); /* naranja de acento sobre tinta: 5,0:1 */
   margin-bottom: 24px;
 }
 .trabajo-page .cta-headline {
@@ -4589,7 +4594,7 @@ body.hdr-over-hero .nav-links.open .nav-link:hover {
 .trabajo-page .cta-headline .em { color: var(--ns-accent); }
 .trabajo-page .cta-lede {
   font: 400 15px/1.7 var(--ns-font-sans);
-  color: rgba(139,157,183,0.8);
+  color: var(--ns-text-tertiary);
   max-width: 44ch;
   margin-bottom: 36px;
 }
@@ -5087,7 +5092,7 @@ body.lightbox-open { overflow: hidden; }
   padding: 96px 0;
 }
 .section-impacto .sm-dot { background: var(--ns-accent); }
-.section-impacto .sm-lbl { color: rgba(139,157,183,0.6); }
+.section-impacto .sm-lbl { color: var(--ns-text-tertiary); }
 .impacto-grid {
   display: grid;
   grid-template-columns: repeat(3,1fr);
