@@ -5758,7 +5758,7 @@ body.pg-home .wa-fab { transition: opacity var(--ns-dur-base) var(--ns-ease-out)
 .cta-chat-typing i:nth-child(3) { animation-delay: 0.36s; }
 
 .cta-chat-reveal {
-  opacity: 0;
+  visibility: hidden;
   animation: ctaReveal 5s infinite;
 }
 
@@ -5770,10 +5770,13 @@ body.pg-home .wa-fab { transition: opacity var(--ns-dur-base) var(--ns-ease-out)
   0%, 42%   { opacity: 1; }
   50%, 100% { opacity: 0; }
 }
+/* El mensaje aparece con un pequeño salto, como en un chat real, y no con
+   un fundido: así su texto nunca queda a media opacidad, que es cuando
+   PageSpeed lo medía por debajo de 4,5:1. */
 @keyframes ctaReveal {
-  0%, 48%   { opacity: 0; transform: translateY(5px); }
-  56%, 92%  { opacity: 1; transform: translateY(0); }
-  100%      { opacity: 0; transform: translateY(0); }
+  0%, 48%   { visibility: hidden;  transform: translateY(6px) scale(0.96); }
+  56%, 92%  { visibility: visible; transform: none; }
+  100%      { visibility: hidden;  transform: none; }
 }
 
 /* — Barra de input (decorativa) — */
@@ -5822,7 +5825,7 @@ body.pg-home .wa-fab { transition: opacity var(--ns-dur-base) var(--ns-ease-out)
 @media (prefers-reduced-motion: reduce) {
   .cta-chat-typing { display: none; }
   .cta-chat-typing i { animation: none; }
-  .cta-chat-reveal { animation: none; opacity: 1; transform: none; }
+  .cta-chat-reveal { animation: none; visibility: visible; transform: none; }
 }
 
 /* ═══════════════════════════════════════════════════════
