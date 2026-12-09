@@ -135,63 +135,6 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 })();
 
-/* Hero home: muro vivo — pared de proyectos en loop vertical */
-(function(){
-  var wall = document.getElementById('muroWall');
-  if (!wall) return;
-  // Juego derivado del muro: mismas piezas redimensionadas al tamaño del tile.
-  // Los originales de assets/casos/trabajo/ los siguen usando trabajo.html y
-  // las páginas de caso, donde sí se ven grandes.
-  var BASE = 'assets/casos/muro/';
-  var P = [
-    { n: 'Cassaforma', t: 'Identidad', f: 'identidad-brand-cassaforma-v2.webp', x: '100% rediseño integral: identidad, impresos y web' },
-    { n: 'Cassaforma', t: 'Identidad', f: 'identidad-logo-cassaforma.webp', x: '100% rediseño integral: identidad, impresos y web' },
-    { n: 'TML Cipango', t: 'Identidad', f: 'identidad-logo-tml.webp', x: '14 meses de colaboración continua' },
-    { n: 'Cassaforma', t: 'Identidad', f: 'identidad-tipografia-cassaforma-v2.webp', x: '100% rediseño integral: identidad, impresos y web' },
-    { n: 'Wilkamikuy', t: 'Identidad', f: 'identidad-logo-wilkamikuy.webp' },
-    { n: 'Papa Francisco', t: 'Identidad', f: 'identidad-logo-francisco.webp' },
-    { n: 'Papa Francisco', t: 'Identidad', f: 'identidad-brand-francisco.webp' },
-    { n: 'Cassaforma', t: 'Identidad', f: 'flyer-cassaforma-1.webp', x: '100% rediseño integral: identidad, impresos y web' },
-    { n: 'Cassaforma', t: 'Identidad', f: 'flyer-cassaforma-2.webp', x: '100% rediseño integral: identidad, impresos y web' },
-    { n: 'Pfizer', t: 'Publicidad', f: 'ads-pfizer.webp' },
-    { n: 'Sabor Latino', t: 'Publicidad', f: 'ads-sabor-latino-pollo.webp' },
-    { n: 'DuBom', t: 'Publicidad', f: 'ads-aviso-dubom.webp' },
-    { n: 'QuickPhone', t: 'Publicidad', f: 'ads-quickphone-lima.webp' },
-    { n: 'QuickPhone', t: 'Publicidad', f: 'ads-quickphone.webp' },
-    { n: 'QuickPhone', t: 'Publicidad', f: 'ads-metro-quickphone.webp' },
-    { n: 'QuickPhone', t: 'Publicidad', f: 'ads-poster-quickphone.webp' },
-    { n: 'Progress Gold', t: 'Publicidad', f: 'ads-promocion-progressgold.webp' },
-    { n: 'Guaraná', t: 'Publicidad', f: 'ads-sale-guarana.webp' },
-    { n: 'Western Union', t: 'Publicidad', f: 'ads-cartel-westernunion.webp' },
-    { n: 'Papa Francisco', t: 'Publicidad', f: 'ads-banners-papa-francisco.webp' },
-    { n: 'Progress Gold', t: 'Publicidad', f: 'editorial-afiche-progress-gold.webp' },
-    { n: 'Vive Salsa', t: 'Publicidad', f: 'editorial-afiche-vivesalsa.webp' },
-    { n: 'Papa Francisco', t: 'Publicidad', f: 'editorial-calendario-francisco-a.webp' },
-    { n: 'Papa Francisco', t: 'Publicidad', f: 'editorial-calendario-francisco-b.webp' },
-    { n: 'DuBom', t: 'Publicidad', f: 'editorial-brochure-dubom.webp' },
-    { n: 'Progress Gold', t: 'Empaque', f: 'packaging-caja-progressgold.webp' },
-    { n: 'Progress Gold', t: 'Empaque', f: 'packaging-bidonera-pg.webp' },
-    { n: 'Cassaforma', t: 'Web', f: 'web-cassaforma-home.webp' }
-  ];
-  var shapes = ['', 'tall', 'wide', ''];
-  var cols = 6, html = '';
-  for (var c = 0; c < cols; c++){
-    var inner = '';
-    for (var rep = 0; rep < 2; rep++){
-      for (var i = 0; i < 5; i++){
-        var p = P[(c * 5 + i) % P.length];
-        var src = BASE + p.f;
-        inner += '<div class="muro-tile ' + shapes[(i + c) % 4] + '">'
-          + '<img src="' + src + '" alt="' + p.n + ' — ' + p.t + '" loading="lazy">'
-          + '<span class="mt-name">' + p.n + '</span>'
-          + '<span class="mt-reveal"><b>' + p.n + '</b><span>' + (p.x || p.t) + '</span></span></div>';
-      }
-    }
-    html += '<div class="muro-col"><div class="muro-col-inner">' + inner + '</div></div>';
-  }
-  wall.innerHTML = html;
-})();
-
 /* Diagnóstico antes/después — vista (Antes / Después) + rubro.
    La vista vive en #cmp[data-view]; el CSS muestra la pieza y los
    textos que tocan. El rubro reescribe los textos de ambas piezas. */

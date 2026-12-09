@@ -86,7 +86,7 @@
 <link rel="preload" href="assets/fonts/nunito-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="nozoe-design-system/nozoe-tokens.css?v=20261115a">
-<link rel="stylesheet" href="assets/css/site.css?v=20261115b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261209a">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KT7VG5XMC7"></script>
 <script>
@@ -100,14 +100,15 @@
   gtag('config', 'G-KT7VG5XMC7');
 </script>
 </head>
-<body>
+<body class="pg-home">
 
 <!-- ══ NAV ══ -->
 <header class="site-header">
   <nav class="nav">
     <div class="nav-inner">
       <a href="/" class="nav-logo">
-        <img src="assets/nozoe-studio-logo-color.svg" alt="Nozoe Studio" width="193" height="37" fetchpriority="high" style="width: 193px; height: auto">
+        <img class="nav-logo-color" src="assets/nozoe-studio-logo-color.svg" alt="Nozoe Studio" width="193" height="37" fetchpriority="high" style="width: 193px; height: auto">
+        <img class="nav-logo-claro" src="assets/nozoe-studio-logo-claro.svg" alt="" aria-hidden="true" width="193" height="37" style="width: 193px; height: auto">
       </a>
       <div class="nav-links">
         <a href="/estudio"   class="nav-link">Estudio</a>
@@ -129,56 +130,63 @@
 
 <main id="contenido">
 
-<!-- ══ HERO — Muro vivo ══ -->
-<section class="hero hero--muro" id="inicio">
-  <div class="muro-wall" id="muroWall" aria-hidden="true"></div>
-  <div class="muro-veil"></div>
-  <div class="muro-content">
-    <div class="wrap">
-      <div class="sm anim d1">
-        <span class="sm-rule"></span>
-        <span class="sm-lbl">Diseño estratégico desde Tokio</span>
-      </div>
-      <h1 class="hero-headline anim d2">
-        <span class="hl-a"><span data-count-to="40">40</span> proyectos dejaron</span>
-        <span class="hl-b">de pasar desapercibidos.</span>
-        <span class="hl-c">El siguiente <span class="hl-em">puede ser el tuyo.</span></span>
-      </h1>
-      <p class="hero-lede anim d3">
-        Branding, diseño web, contenido visual y material corporativo para empresas que necesitan comunicar con claridad. Desde Tokio, diseñamos para negocios de Latinoamérica y España.
-      </p>
-      <div class="hero-cta anim d4">
-        <a href="https://wa.me/817022124910?text=Hola%20Nozoe%2C%20quiero%20mi%20diagn%C3%B3stico%20gratis.%20Mi%20web%20o%20Instagram%20es%3A%20" class="btn btn-ember" target="_blank" rel="noopener">Empezar mi diagnóstico <span style="margin-left:4px">→</span></a>
-        <a href="/trabajo" class="tlink">Ver portafolio<span class="arr"> →</span></a>
-      </div>
+<!-- ══ HERO — Pantalla completa ══
+     Una frase con una palabra que cambia (crean · recuerden · escriban) y,
+     al fondo, el caso que la respalda en un solo tono. home.js rota los casos
+     y carga el 2.º y 3.º fondo tras la carga; sin JS queda fijo en el primero. -->
+<section class="hm-hero" id="inicio" aria-labelledby="hm-title">
+  <div class="hm-bg hm-bg--pf is-on" aria-hidden="true">
+    <img src="assets/img/hero/home-papa-francisco-1920.webp" srcset="assets/img/hero/home-papa-francisco-1280.webp 1280w, assets/img/hero/home-papa-francisco-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hm-bg hm-bg--tml" aria-hidden="true">
+    <img data-srcset="assets/img/hero/home-tml-1280.webp 1280w, assets/img/hero/home-tml-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async">
+  </div>
+  <div class="hm-bg hm-bg--cf" aria-hidden="true">
+    <img data-srcset="assets/img/hero/home-cassaforma-1280.webp 1280w, assets/img/hero/home-cassaforma-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1048" decoding="async">
+  </div>
+  <!-- Lado de la imagen: al pasar el cursor sale a color y lleva al caso (solo escritorio) -->
+  <a class="hm-zone" href="/caso-papa-francisco" tabindex="-1" aria-hidden="true"><span class="hm-zone-chip">Ver caso →</span></a>
+
+  <div class="hm-in">
+    <h1 class="hm-h" id="hm-title" aria-label="Diseño para que te crean, te recuerden y te escriban.">
+      <span aria-hidden="true">Diseño para</span>
+      <span aria-hidden="true">que te <span class="hm-rw"><b class="is-on">crean.</b><b>recuerden.</b><b>escriban.</b></span></span>
+    </h1>
+    <p class="hm-lede">Marca y web para negocios de Latinoamérica y España.</p>
+    <div class="hm-cta">
+      <a href="https://wa.me/817022124910?text=Hola%20Nozoe%2C%20quiero%20mi%20diagn%C3%B3stico%20gratis.%20Mi%20web%20o%20Instagram%20es%3A%20" class="btn btn-ember" target="_blank" rel="noopener">Pide tu diagnóstico gratis <span class="arr" aria-hidden="true">→</span></a>
+      <a href="/trabajo" class="tlink">Ver el trabajo<span class="arr" aria-hidden="true"> →</span></a>
+    </div>
+    <p class="hm-micro">Por WhatsApp · sin compromiso</p>
+  </div>
+
+  <div class="hm-foot">
+    <div class="hm-caps">
+      <a class="hm-cap is-on" href="/caso-papa-francisco"><span class="hm-cap-n">01</span><span class="hm-cap-t">Papa Francisco Perú 2018</span><span class="hm-cap-d">La identidad oficial de la visita del Papa a Perú. <span class="hm-cap-go">Ver caso →</span></span></a>
+      <a class="hm-cap" href="/caso-tml"><span class="hm-cap-n">02</span><span class="hm-cap-t">TML Cipango</span><span class="hm-cap-d">Turismo en Japón en español. Casi 60 mil seguidores en TikTok. <span class="hm-cap-go">Ver caso →</span></span></a>
+      <a class="hm-cap" href="/caso-cassaforma"><span class="hm-cap-n">03</span><span class="hm-cap-t">Cassaforma</span><span class="hm-cap-d">Rediseño integral: identidad, impresos y web. <span class="hm-cap-go">Ver caso →</span></span></a>
+    </div>
+    <div class="hm-nav" role="group" aria-label="Cambiar de caso">
+      <button class="hm-wn is-on" type="button" aria-label="Que te crean: Papa Francisco Perú 2018"><span class="hm-wn-bar"><i></i></span><span class="hm-wn-l"><small>01</small>Crean</span></button>
+      <button class="hm-wn" type="button" aria-label="Que te recuerden: TML Cipango"><span class="hm-wn-bar"><i></i></span><span class="hm-wn-l"><small>02</small>Recuerden</span></button>
+      <button class="hm-wn" type="button" aria-label="Que te escriban: Cassaforma"><span class="hm-wn-bar"><i></i></span><span class="hm-wn-l"><small>03</small>Escriban</span></button>
+      <button class="hm-pp" type="button" aria-pressed="false" aria-label="Pausar la rotación"></button>
+      <span class="hm-stamp" aria-hidden="true">東京</span>
     </div>
   </div>
 
-  <!-- Bottom stamp + hairline -->
-  <div class="hero-bottom">
-    <span class="hero-stamp">東京</span>
-    <span class="hero-credit">+40 proyectos</span>
-  </div>
-  <div class="hairline" style="position:relative;z-index:1;"></div>
+  <!-- Centinela: marca dónde la cabecera deja de ir sobre el hero -->
+  <div class="hm-sentinel" aria-hidden="true"></div>
 </section>
 
-<!-- ══ TRUST BAR ══ -->
-<section class="trust" aria-label="Cobertura y trayectoria">
-  <div class="trust-inner">
-    <div class="trust-group">
-      <span class="trust-lbl">Diseño desde Japón para</span>
-      <div class="trust-flag" style="background:#E94E1B;"></div>
-      <span class="trust-market">Latinoamérica</span>
-      <div class="trust-flag" style="background:#475773;"></div>
-      <span class="trust-market">España</span>
-    </div>
-    <div class="trust-sep"></div>
-    <div class="trust-stat"><b data-count-to="40" data-count-prefix="+">+40</b> proyectos</div>
-    <div class="trust-sep"></div>
-    <div class="trust-stat"><b><span data-count-to="25">25</span><span class="accent">+</span></b> años de profesión</div>
-    <div class="trust-sep"></div>
-    <div class="trust-stat" style="font-family:var(--jp);">東京</div>
-  </div>
+<!-- ══ FRANJA DE CONFIANZA ══ -->
+<section class="hm-strip" aria-label="Trayectoria">
+  <ul class="hm-strip-list">
+    <li><b>+40</b> proyectos</li>
+    <li><b>25 años</b> de profesión</li>
+    <li>Precios publicados</li>
+    <li>Hablas con quien diseña</li>
+  </ul>
 </section>
 
 <!-- ══ CASO DESTACADO — TML Cipango ══
@@ -857,7 +865,8 @@
   </div>
 </div>
 
-<script src="assets/js/site.js?v=20261129a" defer></script>
+<script src="assets/js/site.js?v=20261209a" defer></script>
+<script src="assets/js/home.js?v=20261209a" defer></script>
 
 <!-- FAB WhatsApp (solo móvil) -->
 <a href="https://wa.me/817022124910" class="wa-fab" aria-label="Escríbenos por WhatsApp" target="_blank" rel="noopener">
